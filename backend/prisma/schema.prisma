@@ -1,0 +1,117 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+
+enum AttendanceStatus {
+  HADIR
+  IZIN
+  SAKIT
+  ALPA
+}
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  name         String       @db.VarChar(100)
+  username     String       @unique @db.VarChar(50)
+  passwordHash String
+  role         Role
+  subject      String?      @db.VarChar(100)
+  classId      String?      @db.Uuid
+  class        Class?       @relation("Students", fields: [classId], references: [id], onDelete: NoAction)
+  taught       Class[]      @relation("Teacher")
+  tasks        Task[]
+  submissions  Submission[]
+  attendance   Attendance[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([classId, role])
+}
+
+model Class {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String       @unique @db.VarChar(80)
+  teacherId   String?      @db.Uuid
+  teacher     User?        @relation("Teacher", fields: [teacherId], references: [id], onDelete: SetNull)
+  students    User[]       @relation("Students")
+  tasks       Task[]
+  submissions Submission[]
+  attendance  Attendance[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([teacherId])
+}
+
+model News {
+  id        String   @id @default(uuid()) @db.Uuid
+  title     String   @db.VarChar(160)
+  category  String   @db.VarChar(30)
+  summary   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+model Task {
+  id          String       @id @default(uuid()) @db.Uuid
+  title       String       @db.VarChar(160)
+  subject     String       @db.VarChar(100)
+  description String       @default("")
+  dueDate     DateTime     @db.Date
+  classId     String?      @db.Uuid
+  class       Class?       @relation(fields: [classId], references: [id], onDelete: NoAction)
+  authorId    String?      @db.Uuid
+  author      User?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  submissions Submission[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([classId, dueDate])
+  @@index([authorId])
+}
+
+model Submission {
+  id          String   @id @default(uuid()) @db.Uuid
+  taskId      String   @db.Uuid
+  task        Task     @relation(fields: [taskId], references: [id], onDelete: NoAction)
+  studentId   String   @db.Uuid
+  student     User     @relation(fields: [studentId], references: [id], onDelete: NoAction)
+  classId     String   @db.Uuid
+  class       Class    @relation(fields: [classId], references: [id], onDelete: NoAction)
+  grade       Int?
+  submittedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([taskId, studentId])
+  @@index([studentId, submittedAt])
+  @@index([classId, submittedAt])
+}
+
+model Attendance {
+  id        String           @id @default(uuid()) @db.Uuid
+  studentId String           @db.Uuid
+  student   User             @relation(fields: [studentId], references: [id], onDelete: NoAction)
+  classId   String           @db.Uuid
+  class     Class            @relation(fields: [classId], references: [id], onDelete: NoAction)
+  date      DateTime         @db.Date
+  status    AttendanceStatus
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@unique([studentId, classId, date])
+  @@index([classId, date])
+}

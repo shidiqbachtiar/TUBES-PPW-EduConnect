@@ -1,24 +1,32 @@
 import { Link } from "react-router-dom";
 import PageHeading from "../components/PageHeading";
-import StatCard from "../components/StatCard";
 import NewsCard from "../components/NewsCard";
-import { initialNews, initialTasks, initialUsers } from "../data/mockData";
+import RemoteStatus from "../components/RemoteStatus";
+import RoleWorkspace from "./RoleWorkspace";
+import { useData } from "../services/useData";
 
 export default function Dashboard({ adminName }) {
+  const resource = useData("/news", "/tasks", "/users");
+  const { data } = resource;
   return (
     <>
-      <PageHeading eyebrow="RINGKASAN" title={`Halo, ${adminName}!`} description="Pantau ringkasan konten dan data akademik sekolah." />
-      <section className="stats-grid">
-        <StatCard label="Berita sekolah" value={initialNews.length} note="Data contoh" />
-        <StatCard label="Pengguna" value={initialUsers.length} note="Guru dan murid" />
-        <StatCard label="Tugas aktif" value={initialTasks.length} note="Data contoh" />
-      </section>
-      <section className="section-block">
-        <div className="section-title"><h2>Berita terbaru</h2><Link to="/news">Kelola berita →</Link></div>
-        <div className="news-grid">
-          {initialNews.slice(0, 2).map((item) => <NewsCard key={item.id} item={item} />)}
-        </div>
-      </section>
+      <PageHeading eyebrow="RINGKASAN" title={"Halo, " + adminName + "!"}
+        description="Pantau ringkasan konten dan data akademik sekolah." />
+      <RemoteStatus resource={resource} />
+      {data && <>
+        <RoleWorkspace stats={[
+          ["Berita sekolah", data.news.length, "Berita terpublikasi"],
+          ["Pengguna", data.users.length, "Guru dan Murid"],
+          ["Tugas aktif", data.tasks.length, "Seluruh kelas"],
+        ]} />
+        <section className="section-block">
+          <div className="section-title"><h2>Berita terbaru</h2><Link to="/news">Kelola berita →</Link></div>
+          <div className="news-grid">
+            {data.news.slice(0, 2).map((item) => <NewsCard key={item.id} item={item} />)}
+          </div>
+          {!data.news.length && <p className="muted">Belum ada berita sekolah.</p>}
+        </section>
+      </>}
       <section className="quick-links">
         <h2>Akses cepat</h2>
         <Link to="/users">Kelola pengguna <span>→</span></Link>
