@@ -32,3 +32,9 @@
 | X · Checklist | REST, Prisma CRUD, DTO, sanitasi, error handling, testing, JWT, Swagger, CORS/env, dan optimasi terverifikasi lokal. Integrasi LLM lulus dengan mock. Bukti provider, deployment, dan atribusi individu belum final. |
 | Y · Git | Perubahan berada di working tree pada `feature/integrasi-fondasi`. Remote cocok dengan lembar tugas. Commit/push menunggu persetujuan. |
 | Z · Keputusan | Key Groq di file env privat, akses Neon/Render/Vercel, persetujuan publikasi, dan data anggota terverifikasi. |
+
+## Verifikasi 20 Desember 2026
+
+Audit terbaru menggunakan [matriks ketertelusuran](AUDIT-PROJECT.md) dan [hasil pengujian](HASIL-PENGUJIAN.md). Patch Vite dan semver, konteks draf AI, serta validasi URL build didokumentasikan di [audit keamanan](SECURITY-AUDIT.md) dan [integrasi LLM](INTEGRASI-LLM.md). Gunakan [indeks pengumpulan](../../pengumpulan/uas/README.md) untuk status draf dan bukti yang masih menunggu.
+
+Finalisasi lokal terbaru mengonfirmasi Groq asli, status 400/403/429 dan edit sebelum simpan. Status rilis publik dan atribusi anggota masih menunggu verifikasi. [Bukti Groq](INTEGRASI-LLM.md) · [Matriks kontribusi](KONTRIBUSI-ANGGOTA.md)

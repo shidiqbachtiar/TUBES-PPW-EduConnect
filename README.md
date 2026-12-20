@@ -1,4 +1,4 @@
-﻿# EduConnect
+# EduConnect
 
 Portal akademik Squad Zero. Admin mengelola akun, kelas, berita, dan tugas. Guru mengelola tugas, penilaian, serta absensi. Murid membaca berita, mengumpulkan tugas, dan melihat nilai.
 
@@ -11,10 +11,10 @@ Siapkan Node.js 22.12+ dan PostgreSQL. Buat database lokal kosong, misalnya bern
 ```powershell
 Copy-Item .env.example .env
 Copy-Item backend/.env.example backend/.env
-node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))" | Set-Clipboard
 ```
 
-Isi `DATABASE_URL` dan `JWT_SECRET` di `backend/.env` dengan koneksi lokal dan secret acak yang dihasilkan. Isi `SEED_ADMIN_PASSWORD` dan `SEED_DEMO_PASSWORD` dengan nilai privat berbeda, minimal 12 karakter dan maksimal 72 byte. Biarkan `GROQ_API_KEY` kosong untuk COTS 2. Default `VITE_API_URL` adalah `http://localhost:3000/api`; `FRONTEND_URL` di backend harus sama dengan origin browser, misalnya `http://localhost:5173`.
+Isi `DATABASE_URL` dengan koneksi lokal dan tempel secret acak dari clipboard ke `JWT_SECRET` di `backend/.env`. Isi `SEED_ADMIN_PASSWORD` dan `SEED_DEMO_PASSWORD` dengan nilai privat berbeda, minimal 12 karakter dan maksimal 72 byte. `GROQ_API_KEY` opsional untuk menjalankan alur non-AI. Default `VITE_API_URL` untuk pengembangan adalah `http://localhost:3000/api`. Samakan `FRONTEND_URL` dengan origin browser, misalnya `http://localhost:5173`.
 
 ```powershell
 npm.cmd ci
@@ -33,3 +33,26 @@ Build backend juga menjalankan Prisma generate. Jalankan `npm.cmd --prefix backe
 | Murid | `alya.putri`, `citra.maharani` | Nilai `SEED_DEMO_PASSWORD` |
 
 Untuk build/preview jika Vite dev terhalang izin Windows dan untuk menjalankan Jest dengan database tes terpisah, lihat [panduan setup COTS 2](docs/cots-2/SETUP-LOKAL.md).
+
+## Finalisasi UAS
+
+EduConnect menghubungkan alur sekolah dalam satu portal agar catatan tugas, nilai dan kehadiran dapat dipakai lintas peran. Tim Squad Zero (SE-48-04) terdiri dari Shidiq Bachtiar, Khaydir, Harsya, Arya, Nasywa, dan Hizzaz. Identitas resmi dan atribusi pekerjaan tercatat di [matriks kontribusi](docs/uas/KONTRIBUSI-ANGGOTA.md).
+
+| Direktori | Isi |
+| --- | --- |
+| `src/` | Antarmuka React, rute per role, dan klien REST |
+| `backend/src/` | API NestJS, JWT, otorisasi sekolah dan integrasi Groq |
+| `backend/prisma/` | Skema, migrasi PostgreSQL dan seed |
+| `backend/test/` | Jest unit dan integrasi PostgreSQL |
+| `docs/uas/` | Audit, rancangan, hasil uji, panduan rilis dan draf pengumpulan |
+| `pengumpulan/cots-2/` | Snapshot COTS 2 |
+
+Browser → React/Vite → REST NestJS/Prisma → PostgreSQL. NestJS memanggil Groq secara terpisah untuk menghasilkan draf tugas Guru. Data tetap di server setelah refresh. Akun demo dibuat melalui seed lokal dan memakai password yang ditentukan saat setup.
+
+- [Arsitektur](docs/uas/RANCANGAN-ARSITEKTUR.md) dan [ERD](docs/uas/DATABASE-DESIGN.md)
+- [Kontrak REST](docs/uas/API-ENDPOINTS.md) dan [hak akses](docs/uas/ROLE-PERMISSIONS.md)
+- [Integrasi Groq](docs/uas/INTEGRASI-LLM.md)
+- [Hasil pengujian](docs/uas/HASIL-PENGUJIAN.md) dan [bukti browser](docs/screenshots/uas/README.md)
+- [Audit UAS](docs/uas/AUDIT-PROJECT.md) dan [panduan deployment](docs/uas/DEPLOYMENT-GUIDE.md)
+
+Build produksi frontend memerlukan `VITE_API_URL` HTTPS berakhiran `/api`. Untuk preview dengan API lokal, gunakan `npm.cmd run build -- --mode development`. URL produksi dicatat setelah rilis dan verifikasi selesai.

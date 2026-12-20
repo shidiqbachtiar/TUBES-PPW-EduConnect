@@ -87,3 +87,9 @@ EduConnect telah menjalankan alur tiga role dengan data persisten di PostgreSQL 
 - [NestJS](https://docs.nestjs.com/) dan [Prisma ORM](https://www.prisma.io/docs/orm)
 - [Groq Structured Outputs](https://console.groq.com/docs/structured-outputs) dan [rate limits](https://console.groq.com/docs/rate-limits)
 - [Prisma pada Neon](https://neon.com/docs/guides/prisma), [Render](https://render.com/docs/deploy-prisma-orm), dan [Vercel Vite](https://vercel.com/docs/frameworks/frontend/vite)
+
+## Catatan revisi 20 Desember 2026
+
+Draf ini mengikuti spesifikasi resmi yang berbobot 20% kelompok dan 80% individu. Pada verifikasi ulang, dua migrasi Prisma diterapkan ke PostgreSQL 18.7 khusus tes dan 16 tes Jest lulus. Draf AI menerima konteks mata pelajaran, tingkat kesulitan, dan instruksi tambahan. Frontend memvalidasi alamat backend saat build produksi. [Bukti verifikasi ulang](HASIL-PENGUJIAN.md) · [Audit keamanan](SECURITY-AUDIT.md) · [Panduan deployment](DEPLOYMENT-GUIDE.md)
+
+Uji lokal tambahan mengonfirmasi Groq asli dan penyimpanan setelah revisi. Bukti provider pada laporan dan presentasi biner masih mengikuti versi draf. [Bukti Groq terbaru](INTEGRASI-LLM.md)
