@@ -1,0 +1,12 @@
+﻿> educonnect-api@2.0.0 test
+> jest --runInBand
+
+PASS test/api.e2e.spec.ts (16.05 s)
+PASS test/ai.spec.ts
+PASS test/frontend.spec.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        19.698 s, estimated 25 s
+Ran all test suites.

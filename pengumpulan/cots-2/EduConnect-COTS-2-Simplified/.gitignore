@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.audit-tools/
+.npm-cache/
+.local-test/
+.playwright-mcp/
+coverage/
+backend/src/generated/
+/pengumpulan/cots-2/*.zip

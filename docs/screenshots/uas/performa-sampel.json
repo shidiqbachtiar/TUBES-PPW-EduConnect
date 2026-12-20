@@ -1,0 +1,78 @@
+﻿{
+  "baseline": [
+    {
+      "lcp": 588,
+      "cls": 0.00023988233024691357,
+      "tasks": [],
+      "fcp": 588,
+      "scripts": [
+        {
+          "bytes": 60470,
+          "name": "/assets/index-Bg8ZKXWd.js"
+        }
+      ]
+    },
+    {
+      "lcp": 184,
+      "cls": 0.00023988233024691357,
+      "tasks": [],
+      "fcp": 184,
+      "scripts": [
+        {
+          "bytes": 60470,
+          "name": "/assets/index-Bg8ZKXWd.js"
+        }
+      ]
+    },
+    {
+      "lcp": 228,
+      "cls": 0.00023988233024691357,
+      "tasks": [],
+      "fcp": 228,
+      "scripts": [
+        {
+          "bytes": 60470,
+          "name": "/assets/index-Bg8ZKXWd.js"
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "lcp": 648,
+      "cls": 0.00009727848508230452,
+      "tasks": [],
+      "fcp": 648,
+      "scripts": [
+        {
+          "bytes": 63479,
+          "name": "/assets/index-DkINGNd3.js"
+        }
+      ]
+    },
+    {
+      "lcp": 188,
+      "cls": 0.00009727848508230452,
+      "tasks": [],
+      "fcp": 188,
+      "scripts": [
+        {
+          "bytes": 63479,
+          "name": "/assets/index-DkINGNd3.js"
+        }
+      ]
+    },
+    {
+      "lcp": 188,
+      "cls": 0.00009727848508230452,
+      "tasks": [],
+      "fcp": 188,
+      "scripts": [
+        {
+          "bytes": 63479,
+          "name": "/assets/index-DkINGNd3.js"
+        }
+      ]
+    }
+  ]
+}
