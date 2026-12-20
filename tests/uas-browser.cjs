@@ -179,8 +179,19 @@ const news = 'Pengumuman UAS ' + suffix;
     await logout();
     await login('admin', adminPassword, '/dashboard');
     await nav('Manajemen Berita');
+    const deleteNews = newsCard.getByRole('button', { name: 'Hapus berita' });
+    const [confirmation] = await Promise.all([
+      page.waitForEvent('dialog').then(async (dialog) => {
+        const message = dialog.message();
+        await dialog.dismiss();
+        return message;
+      }),
+      deleteNews.click(),
+    ]);
+    assert.ok(confirmation.includes(news));
+    await visible(heading(news));
     page.once('dialog', (dialog) => dialog.accept());
-    await newsCard.getByRole('button', { name: 'Hapus berita' }).click();
+    await deleteNews.click();
     await heading(news).waitFor({ state: 'detached' });
     await logout();
     await page.setViewportSize({ width: 1280, height: 900 });

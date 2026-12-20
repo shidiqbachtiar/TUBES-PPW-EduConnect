@@ -47,7 +47,7 @@ export default function TeacherSubmissions() {
             </tbody>
           </table>
         </div>
-        {!data.submissions.length && <p className="muted">Belum ada pengumpulan untuk kelas yang ditangani.</p>}
+        {!data.submissions.length && <p className="muted">Belum ada pengumpulan untuk kelas yang ditangani. Murid dapat mengumpulkan tugas melalui halaman Tugas Saya.</p>}
       </section>}
     </>
   );

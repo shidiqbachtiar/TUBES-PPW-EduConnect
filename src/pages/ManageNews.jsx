@@ -27,8 +27,8 @@ export default function ManageNews() {
     setEditing(id);
     setForm({ title, category, summary });
   }
-  async function remove(id) {
-    if (!window.confirm("Hapus berita ini?")) return;
+  async function remove({ id, title }) {
+    if (!window.confirm(`Hapus berita ?${title}??`)) return;
     const ok = await save("/news/" + id, "DELETE", undefined, "Berita dihapus.");
     if (ok && editing === id) clear();
   }
@@ -66,7 +66,7 @@ export default function ManageNews() {
                   <p>{item.summary}</p>
                   <div className="row-actions">
                     <button className="small-button" onClick={() => edit(item)}>Ubah berita</button>
-                    <button className="small-button danger-button" disabled={saving} onClick={() => remove(item.id)}>Hapus berita</button>
+                    <button className="small-button danger-button" disabled={saving} onClick={() => remove(item)}>Hapus berita</button>
                   </div>
                 </div>
               </article>
