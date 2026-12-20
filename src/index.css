@@ -1,4 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@font-face {
+  font-family: Inter;
+  src: url("./assets/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
   font-family: Inter, Arial, sans-serif;
   color: #26352c;
@@ -321,6 +327,7 @@ textarea:focus-visible {
 @media (max-width: 680px) {
   .app-layout {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
   .sidebar {
     position: static;
@@ -571,6 +578,20 @@ textarea:focus-visible {
   }
   .workspace-table {
     min-width: 600px;
+  }
+  .workspace-table.grades-table {
+    min-width: 0;
+  }
+  .grades-table th,
+  .grades-table td {
+    padding: 10px 6px;
+    white-space: normal;
+  }
+  .grades-table td:first-child {
+    overflow-wrap: anywhere;
+  }
+  .role-form {
+    grid-template-columns: 1fr;
   }
 }
 .row-actions {

@@ -174,4 +174,23 @@ export class DraftDto {
   @MinLength(4)
   @MaxLength(800)
   topic!: string;
+
+  @ApiPropertyOptional({ maxLength: 100 })
+  @ValidateIf((_, value) => value !== undefined)
+  @Transform(trim)
+  @IsString()
+  @MaxLength(100)
+  subject?: string;
+
+  @ApiPropertyOptional({ enum: ["Dasar", "Menengah", "Lanjutan"] })
+  @ValidateIf((_, value) => value !== undefined)
+  @IsIn(["Dasar", "Menengah", "Lanjutan"])
+  difficulty?: string;
+
+  @ApiPropertyOptional({ maxLength: 400 })
+  @ValidateIf((_, value) => value !== undefined)
+  @Transform(trim)
+  @IsString()
+  @MaxLength(400)
+  instructions?: string;
 }

@@ -14,7 +14,7 @@ export default function StudentGrades() {
       {graded && <section className="panel">
         <h2>Rekap nilai</h2>
         <div className="table-wrap">
-          <table className="workspace-table">
+          <table className="workspace-table grades-table">
             <thead><tr><th>Tugas</th><th>Status</th><th>Nilai</th><th>Tanggal pengumpulan</th></tr></thead>
             <tbody>{graded.map((item) => <tr key={item.id}>
               <td>{item.task.title}</td><td>{submissionStatus(item)}</td>

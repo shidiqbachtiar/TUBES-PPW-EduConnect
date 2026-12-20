@@ -1,4 +1,4 @@
-const baseUrl = (import.meta.env.VITE_API_URL || "http://localhost:3000/api").replace(/\/$/, "");
+﻿const baseUrl = (import.meta.env.VITE_API_URL || (import.meta.env.MODE === "development" ? "http://localhost:3000/api" : "/api")).replace(/\/$/, "");
 const sessionKey = "educonnect_access_token";
 
 export function getToken() {

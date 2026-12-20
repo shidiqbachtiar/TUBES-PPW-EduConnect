@@ -1,4 +1,4 @@
-import "reflect-metadata";
+﻿import "reflect-metadata";
 import { randomUUID } from "node:crypto";
 import { NestFactory } from "@nestjs/core";
 import { JwtService } from "@nestjs/jwt";
@@ -173,7 +173,10 @@ suite("REST API dengan PostgreSQL", () => {
     await http().post(path).send({ topic: "Tugas HTML" }).expect(401);
     await http().post(path).set(auth(studentA)).send({ topic: "Tugas HTML" }).expect(403);
     await http().post(path).set(auth(teacherA)).send({ topic: " " }).expect(400);
-    const draft = await http().post(path).set(auth(teacherA)).send({ topic: "Tugas HTML" }).expect(200);
+    await http().post(path).set(auth(teacherA))
+      .send({ topic: "Tugas HTML", difficulty: "invalid", instructions: "a".repeat(401) }).expect(400);
+    const draft = await http().post(path).set(auth(teacherA))
+      .send({ topic: "Tugas HTML", subject: "Web", difficulty: "Dasar", instructions: "Dua soal" }).expect(200);
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(await db.task.count({ where: { classId: sectionA } })).toBe(before);
     const saved = await http().post("/api/tasks").set(auth(teacherA)).send({

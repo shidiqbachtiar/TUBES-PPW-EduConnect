@@ -10,6 +10,8 @@ export default function TasksWorkspace({ resource, teacherId }) {
   const [editing, setEditing] = useState("");
   const [form, setForm] = useState(emptyTask);
   const [topic, setTopic] = useState("");
+  const [difficulty, setDifficulty] = useState("");
+  const [instructions, setInstructions] = useState("");
   const [draft, setDraft] = useState(emptyDraft);
   const field = (name) => ({
     value: form[name],
@@ -19,12 +21,16 @@ export default function TasksWorkspace({ resource, teacherId }) {
     setEditing("");
     setForm(emptyTask);
     setTopic("");
+    setDifficulty("");
+    setInstructions("");
     setDraft(emptyDraft);
   }
   async function generate() {
     setDraft({ busy: true, message: "" });
     try {
-      const result = await api("/ai/task-draft", { method: "POST", body: { topic } });
+      const result = await api("/ai/task-draft", {
+        method: "POST", body: { topic, subject: form.subject, difficulty: difficulty || undefined, instructions },
+      });
       setForm((task) => ({ ...task, ...result }));
       setDraft({ busy: false, message: "Draf tersedia. Periksa dan edit sebelum menyimpan." });
     } catch (error) {
@@ -53,11 +59,23 @@ export default function TasksWorkspace({ resource, teacherId }) {
         <h2>{editing ? "Ubah tugas" : "Tambah tugas"}</h2>
         {teacherId && !data.classes.length ? <p className="muted">Admin perlu menugaskan kelas untuk akun Guru ini.</p> :
           <form onSubmit={submit}>
+            <label htmlFor="task-subject">Mata pelajaran</label>
+            <input id="task-subject" {...field("subject")} required maxLength={100} />
             {teacherId && !editing && (
               <div className="section-block">
                 <label htmlFor="task-topic">Topik untuk draf AI</label>
                 <textarea id="task-topic" value={topic} onChange={(event) => setTopic(event.target.value)}
                   placeholder="Contoh: latihan HTML dan CSS untuk kelas X" maxLength={800} rows={3} />
+                <label htmlFor="task-difficulty">Tingkat kesulitan (opsional)</label>
+                <select id="task-difficulty" value={difficulty} onChange={(event) => setDifficulty(event.target.value)}>
+                  <option value="">Pilih tingkat</option>
+                  <option>Dasar</option>
+                  <option>Menengah</option>
+                  <option>Lanjutan</option>
+                </select>
+                <label htmlFor="task-instructions">Instruksi tambahan (opsional)</label>
+                <textarea id="task-instructions" value={instructions} onChange={(event) => setInstructions(event.target.value)}
+                  maxLength={400} rows={2} />
                 <p className="muted small-text">Masukkan topik pembelajaran tanpa data pribadi atau kredensial.</p>
                 <button type="button" className="small-button" onClick={generate}
                   disabled={draft.busy || saving || topic.trim().length < 4}>
@@ -69,8 +87,6 @@ export default function TasksWorkspace({ resource, teacherId }) {
             )}
             <label htmlFor="task-title">Nama tugas</label>
             <input id="task-title" {...field("title")} required maxLength={160} />
-            <label htmlFor="task-subject">Mata pelajaran</label>
-            <input id="task-subject" {...field("subject")} required maxLength={100} />
             <label htmlFor="task-date">Tenggat</label>
             <input id="task-date" type="date" {...field("dueDate")} required />
             <label htmlFor="task-class">Kelas</label>
