@@ -61,3 +61,20 @@ Seluruh fixture pada database `educonnect_uas_live_1220_test` dibersihkan dengan
 ## Verifikasi ulang sebelum publikasi
 
 Build backend dan satu permintaan draf dengan key Groq yang sudah dirotasi lulus. Pengujian penutupan sebelumnya tercatat 16/16 Jest, regresi tiga peran, dan 0 temuan pada dependency runtime backend. Audit penuh masih melaporkan 19 entri sedang dari satu advisori glob pada tooling Jest. [Uji key baru](INTEGRASI-LLM.md) · [Audit dependency](SECURITY-AUDIT.md)
+
+## Regresi setelah integrasi `origin/main`
+
+Merge lokal `8962039` pada `integration/uas-main` memiliki induk `57a29fd` (head PR #7) dan `ecb7856` (`origin/main`). Sembilan konflik frontend direkonsiliasi sebelum regresi. Tidak ada perubahan terhadap kontrak API, skema, migrasi, atau autentikasi.
+
+| Pemeriksaan | Hasil aktual |
+| --- | --- |
+| Instalasi dari lockfile frontend dan backend | `npm ci` lulus pada worktree terpisah. |
+| Lint dan build frontend | Lulus. Bundle produksi bebas URL API lokal dan permintaan stylesheet font eksternal. |
+| Build backend, Prisma generate, Prisma validate dan typecheck | Lulus. |
+| Migrasi basis data lokal | Kedua migrasi lulus di PostgreSQL 18.7 pada `educonnect_uas_integrasi_1220_test`. |
+| Jest | 3 suite lulus, 16 tes lulus, 0 gagal, 0 dilewati, 25,268 detik. |
+| Playwright | Lulus untuk Admin, Guru dan Murid, operasi CRUD, pengumpulan, penilaian, absensi, refresh, logout, tablet/mobile dan Swagger. Konfirmasi hapus berita menyebut judul, dan membatalkan konfirmasi mempertahankan berita. |
+| Groq asli | JWT Guru diterima; draf dari `openai/gpt-oss-20b` mendapat 200 dalam 820 ms. Simpan revisi mendapat 201 dan hapus mendapat 204. Jumlah tugas 6 → 6 → 7 → 6. |
+| Pembersihan | API dan preview dihentikan. Setelah regresi, hanya database temporer integrasi yang dihapus dan dicek dari katalog PostgreSQL. |
+
+Tes browser memakai fixture AI yang sudah ada untuk regresi deterministik. Tes Groq asli menjalankan API hasil merge pada proses terpisah, dengan key privat dibaca dari konfigurasi EduConnect dan JWT Guru diperoleh melalui login. Hasil tidak mewakili production testing.

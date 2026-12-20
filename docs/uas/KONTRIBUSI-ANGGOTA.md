@@ -67,3 +67,17 @@ Ref publik `origin/main` berhasil diambil dan menunjukkan commit perubahan halam
 | Tugas, nilai dan berita Murid | hizzaznazhara | `5977249`, `d866505`, `d74951b`, `9607bbe` |
 
 Bukti di atas per halaman berasal dari file yang diubah masing-masing commit. Gunakan bukti tersebut saat merekonsiliasi perubahan kedua cabang. Penilaian individu memerlukan atribusi UAS yang lebih lengkap daripada daftar commit frontend ini.
+
+## Rekonsiliasi perubahan anggota dengan API
+
+Simulasi awal dan merge lokal menemukan sembilan konflik pada halaman Admin, Guru, dan Murid. Semua commit `origin/main` dipertahankan sebagai induk merge. Berikut perilaku yang direkonsiliasi, berdasarkan perubahan halaman yang terverifikasi dan operasi aplikasi yang tersedia setelah resolusi.
+
+| Bukti author Git | Modul dalam konflik | Hasil rekonsiliasi |
+| --- | --- | --- |
+| Khaydir Murteza · `e37f459`, `1737b10` | `ManageNews`, `ManageUsers` | Form tambah/ubah/batal, pencarian dan pengecekan username, serta konfirmasi hapus dipertahankan lewat API. Konfirmasi berita menyebut judul. Form edit tidak memuat kembali password lama. |
+| harsyaaa036 · `2e07f95` | `ManageTasks` | Form dan tabel tugas Admin tetap berfungsi melalui `TasksWorkspace`, termasuk operasi kelas, CRUD, dan tampilan per cakupan kelas. |
+| Ryamlna · `0dd3dd7` | `TeacherTasks`, `TeacherSubmissions` | Ringkasan, daftar tugas, berita, penilaian dengan tombol simpan, dan petunjuk pengumpulan dipertahankan. API memeriksa cakupan kelas dan mendukung draf Groq khusus Guru. |
+| azaa-x · `cd126e1`, `74fa9d2` | `TeacherAttendance` | Tanggal, roster kelas, dan pilihan status absensi tetap tersedia. Pesan sukses mengikuti operasi yang benar-benar disimpan oleh API. |
+| hizzaznazhara · `5977249`, `d866505`, `d74951b`, `9607bbe` | `StudentTasks`, `StudentGrades`, `StudentNews` | Daftar tugas, status terkirim, nilai pribadi, tanggal pengumpulan dan berita tetap tersedia. Isolasi data kelas dan kepemilikan dilakukan backend. |
+
+Alias Git tersebut belum menetapkan identitas akademik atau penanggung jawab kategori individu. Nama/NIM dan atribusi backend, testing, security, optimasi, LLM, serta deployment masih menunggu konfirmasi. Commit verifikasi lokal tidak mengubah author commit anggota.

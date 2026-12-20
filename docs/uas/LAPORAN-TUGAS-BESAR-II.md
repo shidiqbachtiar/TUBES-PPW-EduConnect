@@ -93,3 +93,7 @@ EduConnect telah menjalankan alur tiga role dengan data persisten di PostgreSQL 
 Draf ini mengikuti spesifikasi resmi yang berbobot 20% kelompok dan 80% individu. Pada verifikasi ulang, dua migrasi Prisma diterapkan ke PostgreSQL 18.7 khusus tes dan 16 tes Jest lulus. Draf AI menerima konteks mata pelajaran, tingkat kesulitan, dan instruksi tambahan. Frontend memvalidasi alamat backend saat build produksi. [Bukti verifikasi ulang](HASIL-PENGUJIAN.md) · [Audit keamanan](SECURITY-AUDIT.md) · [Panduan deployment](DEPLOYMENT-GUIDE.md)
 
 Uji lokal tambahan mengonfirmasi Groq asli dan penyimpanan setelah revisi. Bukti provider pada laporan dan presentasi biner masih mengikuti versi draf. [Bukti Groq terbaru](INTEGRASI-LLM.md)
+
+## Catatan regresi integrasi lokal
+
+Merge lokal untuk PR #7 mempertahankan perubahan halaman dari main melalui UI yang memakai REST, serta lulus 16 tes Jest, Playwright tiga peran, build kedua aplikasi, dan satu uji draf Groq asli. Laporan tetap draf sampai production testing dan atribusi individu terverifikasi. [Hasil regresi](HASIL-PENGUJIAN.md)

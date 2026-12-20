@@ -112,3 +112,9 @@ Fetch hanya memperbarui branch tracking. `origin/main` kini menunjuk `ecb7856`, 
 Usulan judul PR: **Finalisasi EduConnect UAS dan integrasi perubahan halaman anggota**. Gunakan kembali [PR #7](https://github.com/shidiqbachtiar/TUBES-PPW-EduConnect/pull/7), dari `feature/integrasi-fondasi` ke `main`. GitHub melaporkan `mergeable=false` dan `mergeable_state=dirty`. Masukkan rangkuman perpindahan ke REST/PostgreSQL, Groq asli, pengujian tiga peran, dan risiko toolkit Jest di badan PR.
 
 Untuk penyelesaian konflik, gunakan branch integrasi terpisah setelah disetujui. Gabungkan berdasarkan perubahan per halaman, pertahankan perilaku REST/otorisasi dari branch fitur dan tinjau perubahan UI dari main bersama pemiliknya. Jalankan kembali Jest dan E2E setelah resolusi. Setelah review, bawa resolusi yang disepakati ke branch fitur agar PR #7 diperbarui. Gunakan merge commit saat PR sudah layak dan disetujui agar histori kedua cabang tetap dapat dirunut. Main memuat commit anggota yang belum diintegrasikan dan belum layak untuk merge langsung.
+
+### Status setelah integrasi lokal
+
+Remote branch fitur memuat `07d48c7` dan `57a29fd`, diverifikasi dari SHA branch dan head PR #7. Worktree terpisah `.local-test/uas-main` memuat branch lokal `integration/uas-main`, yang menggabungkan `57a29fd` dan `origin/main` pada `ecb7856`. Resolusi sembilan halaman menjaga operasi melalui REST, cakupan kelas, JWT, dan penyimpanan PostgreSQL. [Rekonsiliasi per modul](KONTRIBUSI-ANGGOTA.md)
+
+Gunakan PR #7 yang sama. Setelah hasil integrasi disetujui, branch fitur dapat di-fast-forward ke hasil integrasi lokal dan dipush ulang tanpa force. PR akan berubah setelah pembaruan tersebut. Merge ke main, migrasi Neon, dan rilis provider tetap menunggu persetujuan tersendiri.

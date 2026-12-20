@@ -43,3 +43,7 @@ Bukti canary berlaku untuk input yang diuji. Key berada di `backend/.env` yang d
 ## Uji setelah rotasi key
 
 Key Groq baru diuji dengan satu pemanggilan `AiService.draft` dari hasil kompilasi backend. Model `openai/gpt-oss-20b` berhasil menghasilkan judul dan petunjuk terstruktur dalam 2.180 ms pada satu sampel lokal. Panjang judul 52 karakter dan petunjuk 698 karakter. Rekaman ini melengkapi uji endpoint dan browser sebelumnya. Key tidak dimasukkan dalam bukti.
+
+## Verifikasi setelah integrasi branch
+
+Backend dari merge lokal `8962039` memproses satu request Groq asli melalui endpoint `/api/ai/task-draft` dengan JWT Guru. Model `openai/gpt-oss-20b` mengembalikan draf terstruktur dengan HTTP 200 dalam 820 ms. PostgreSQL tetap memiliki enam tugas sebelum dan sesudah draf. Guru menyimpan judul dan petunjuk hasil revisi melalui `/api/tasks` dan mendapat HTTP 201. Penghapusan contoh mendapat HTTP 204 dan mengembalikan jumlah tugas menjadi enam. [Hasil regresi integrasi](HASIL-PENGUJIAN.md)
