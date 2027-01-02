@@ -1,58 +1,74 @@
 # EduConnect
 
-Portal akademik Squad Zero. Admin mengelola akun, kelas, berita, dan tugas. Guru mengelola tugas, penilaian, serta absensi. Murid membaca berita, mengumpulkan tugas, dan melihat nilai.
+EduConnect adalah portal akademik sekolah yang dikembangkan oleh Squad Zero. Admin mengelola akun, kelas, tugas, dan berita. Guru membuat tugas, memeriksa pengumpulan, memberi nilai, dan mencatat absensi. Murid membaca berita, mengumpulkan tugas, dan melihat nilai sendiri. Guru juga dapat membuat draf tugas dengan Groq, lalu meninjau dan menyimpannya dari aplikasi.
 
-Stack aplikasi menggunakan React + Vite, NestJS REST API, Prisma + PostgreSQL, JWT, dan Swagger. AI Task Assistant untuk Guru bersifat opsional.
+Aplikasi menggunakan React dan Vite, REST API NestJS, Prisma dan PostgreSQL, autentikasi JWT, serta dokumentasi Swagger/OpenAPI. Pengujian menggunakan Jest, Supertest, dan Playwright.
 
-## Menjalankan lokal
+| Lokasi | Isi |
+| --- | --- |
+| `src/`, `public/` | Antarmuka React, routing berdasarkan peran, klien REST, dan aset |
+| `backend/src/` | API NestJS, validasi, kontrol akses dan adapter Groq |
+| `backend/prisma/` | Skema, migrasi PostgreSQL dan seed |
+| `backend/test/`, `tests/` | Pengujian unit, integrasi API dan alur browser |
+| `docs/` | [Arsitektur](docs/ARSITEKTUR.md), [REST API](docs/API-ENDPOINTS.md), [ERD](docs/ERD.md), dan [hak akses](docs/ROLE-PERMISSIONS.md) |
 
-Siapkan Node.js 22.12+ dan PostgreSQL. Buat database lokal kosong, misalnya bernama `educonnect`. Jalankan perintah dari root proyek di PowerShell.
+## Setup development
+
+Siapkan Git, Node.js 24, npm, dan PostgreSQL. Buat database lokal kosong bernama `educonnect` menggunakan PostgreSQL.
 
 ```powershell
-Copy-Item .env.example .env
-Copy-Item backend/.env.example backend/.env
-node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))" | Set-Clipboard
-```
-
-Isi `DATABASE_URL` dengan koneksi lokal dan tempel secret acak dari clipboard ke `JWT_SECRET` di `backend/.env`. Isi `SEED_ADMIN_PASSWORD` dan `SEED_DEMO_PASSWORD` dengan nilai privat berbeda, minimal 12 karakter dan maksimal 72 byte. `GROQ_API_KEY` opsional untuk menjalankan alur non-AI. Default `VITE_API_URL` untuk pengembangan adalah `http://localhost:3000/api`. Samakan `FRONTEND_URL` dengan origin browser, misalnya `http://localhost:5173`.
-
-```powershell
+git clone https://github.com/shidiqbachtiar/TUBES-PPW-EduConnect.git
+Set-Location TUBES-PPW-EduConnect
 npm.cmd ci
 npm.cmd --prefix backend ci
+Copy-Item .env.example .env
+Copy-Item backend/.env.example backend/.env
+```
+
+| Lokasi | Konfigurasi |
+| --- | --- |
+| `.env` | `VITE_API_URL=http://localhost:3000/api` |
+| `backend/.env` | Isi `DATABASE_URL` dengan koneksi PostgreSQL lokal, buat `JWT_SECRET` acak, dan gunakan `FRONTEND_URL=http://localhost:5173`. |
+| Seed lokal | Atur `SEED_ADMIN_PASSWORD` dan `SEED_DEMO_PASSWORD` privat yang berbeda (12 karakter hingga 72 byte). |
+| Integrasi AI | Isi `GROQ_API_KEY` untuk mengaktifkan pembuatan draf. Fitur lainnya dapat digunakan tanpa key. |
+
+```powershell
 npm.cmd --prefix backend run build
 npm.cmd --prefix backend run migrate
 npm.cmd --prefix backend run seed -- --demo
 ```
 
-Build backend juga menjalankan Prisma generate. Jalankan `npm.cmd --prefix backend start` dan `npm.cmd run dev` pada dua terminal. Buka [frontend](http://localhost:5173) dan [Swagger](http://localhost:3000/api/docs).
+Jalankan perintah berikut di terminal terpisah dari root repo.
 
-| Peran | Username demo | Password |
-| --- | --- | --- |
-| Admin | `admin` atau `SEED_ADMIN_USERNAME` | Nilai `SEED_ADMIN_PASSWORD` |
-| Guru | `budi.santoso`, `dedi.kurniawan` | Nilai `SEED_DEMO_PASSWORD` |
-| Murid | `alya.putri`, `citra.maharani` | Nilai `SEED_DEMO_PASSWORD` |
+```powershell
+npm.cmd --prefix backend start
+npm.cmd run dev
+```
 
-Untuk build/preview jika Vite dev terhalang izin Windows dan untuk menjalankan Jest dengan database tes terpisah, lihat [panduan setup COTS 2](docs/cots-2/SETUP-LOKAL.md).
+Buka [frontend lokal](http://localhost:5173) atau [Swagger lokal](http://localhost:3000/api/docs). Seed demo membuat akun Admin (`admin` atau `SEED_ADMIN_USERNAME`), Guru (`budi.santoso`, `dedi.kurniawan`) dan Murid (`alya.putri`, `citra.maharani`). Gunakan password yang diatur saat seed.
 
-## Finalisasi UAS
+## Pengujian
 
-EduConnect menghubungkan alur sekolah dalam satu portal agar catatan tugas, nilai dan kehadiran dapat dipakai lintas peran. Tim Squad Zero (SE-48-04) terdiri dari Shidiq Bachtiar, Khaydir, Harsya, Arya, Nasywa, dan Hizzaz. Identitas resmi dan atribusi pekerjaan tercatat di [matriks kontribusi](docs/uas/KONTRIBUSI-ANGGOTA.md).
+```powershell
+npm.cmd run lint
+npm.cmd --prefix backend run build
+npm.cmd --prefix backend run typecheck
+npm.cmd --prefix backend test
+npm.cmd run build -- --mode development
+```
 
-| Direktori | Isi |
-| --- | --- |
-| `src/` | Antarmuka React, rute per role, dan klien REST |
-| `backend/src/` | API NestJS, JWT, otorisasi sekolah dan integrasi Groq |
-| `backend/prisma/` | Skema, migrasi PostgreSQL dan seed |
-| `backend/test/` | Jest unit dan integrasi PostgreSQL |
-| `docs/uas/` | Audit, rancangan, hasil uji, panduan rilis dan draf pengumpulan |
-| `pengumpulan/cots-2/` | Snapshot COTS 2 |
+Jest menjalankan suite integrasi PostgreSQL jika `TEST_DATABASE_URL` diatur. Buat database lokal tersendiri dengan nama berakhiran `_test`, jalankan migrasi dengan `DATABASE_URL` yang menunjuk database tersebut, lalu jalankan Jest dengan `TEST_DATABASE_URL` ke alamat yang sama. Gunakan database lokal untuk migrasi, seed, dan fixture.
 
-Browser → React/Vite → REST NestJS/Prisma → PostgreSQL. NestJS memanggil Groq secara terpisah untuk menghasilkan draf tugas Guru. Data tetap di server setelah refresh. Akun demo dibuat melalui seed lokal dan memakai password yang ditentukan saat setup.
+Untuk smoke test browser dengan Chrome, jalankan API lokal pada port 3042 dan Vite preview pada `127.0.0.1:4176`. Build frontend dengan `VITE_API_URL=http://127.0.0.1:3042/api` dan mode development. Selaraskan `FRONTEND_URL` backend, siapkan seed demo pada basis data tes, dan isi `UAS_ADMIN_PASSWORD` serta `UAS_DEMO_PASSWORD` sesuai seed sebelum menjalankan `npm.cmd run test:browser`.
 
-- [Arsitektur](docs/uas/RANCANGAN-ARSITEKTUR.md) dan [ERD](docs/uas/DATABASE-DESIGN.md)
-- [Kontrak REST](docs/uas/API-ENDPOINTS.md) dan [hak akses](docs/uas/ROLE-PERMISSIONS.md)
-- [Integrasi Groq](docs/uas/INTEGRASI-LLM.md)
-- [Hasil pengujian](docs/uas/HASIL-PENGUJIAN.md) dan [bukti browser](docs/screenshots/uas/README.md)
-- [Audit UAS](docs/uas/AUDIT-PROJECT.md) dan [panduan deployment](docs/uas/DEPLOYMENT-GUIDE.md)
+## Produksi
 
-Build produksi frontend memerlukan `VITE_API_URL` HTTPS berakhiran `/api`. Untuk preview dengan API lokal, gunakan `npm.cmd run build -- --mode development`. URL produksi dicatat setelah rilis dan verifikasi selesai.
+Frontend memakai Vercel, backend memakai Render, dan database PostgreSQL memakai Neon. Build produksi frontend memerlukan `VITE_API_URL` HTTPS berakhiran `/api`. Render menjalankan backend dari direktori `backend` dan mengecek `/api/health`.
+
+[EduConnect](https://educonnect-web-shidiqbachtiar.vercel.app) · [Swagger API](https://educonnect-api-gqnb.onrender.com/api/docs) · [Health API](https://educonnect-api-gqnb.onrender.com/api/health)
+
+## Alur kontribusi
+
+1. Sinkronkan `main` dengan `git pull --ff-only origin main`, lalu buat branch seperti `feature/nama-modul` atau `fix/nama-perbaikan`.
+2. Jalankan pemeriksaan yang relevan, commit perubahan sesuai lingkupnya, lalu push branch tersebut.
+3. Ajukan pull request ke `main` dengan ringkasan perubahan dan hasil uji. Minta anggota lain meninjau sebelum merge.
